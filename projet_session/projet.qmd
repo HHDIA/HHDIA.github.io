@@ -77,4 +77,9 @@ Enfin, j'ai voulu une démarche simple et reproductible. Dans mon code R, j'ai �
 
 Ce projet m'a fait voir l'intérêt concret de critères comme la compatibilité, la flexibilité et la réplicabilité. Il m'a aussi montré pourquoi il faut choisir ses outils en fonction de sa question de recherche, plutôt que de laisser les contraintes techniques dicter sa méthode [@alexis_bibeau-gagnon_outils_2026, p. 8].
 
+# Utilisation de l'intelligence artificielle
+J'ai utilisé ChatGPT pour m'aider à reformuler certains passages, à écrire et comprendre mon code R, et à régler des problèmes techniques avec Quarto et GitHub.
+
+J'ai exécuté le code étape par étape dans Positron pour comprendre chaque opération et vérifier les résultats. Les choix méthodologiques, la validation des résultats et leur interprétation restent sous ma responsabilité.
+
 # Références 
