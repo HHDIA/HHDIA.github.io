@@ -1,0 +1,80 @@
+---
+title: "La transformation du mix électrique chinois"
+subtitle: "Entre addition et substitution énergétique (2010-2025)"
+author: "Hicham Diaby"
+date: 2026-12-11
+date-format: long
+lang: fr
+
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    theme: cosmo
+    css: style.css
+    code-fold: true
+    embed-resources: true
+
+bibliography: references.bib
+csl: apa.csl
+---
+# 1. Question de recherche et hypothèse
+La Chine produit de plus en plus d'énergie renouvelable, notamment pour répondre à une demande énergétique croissante et pour diversifier un mix encore largement dominé par le charbon [@balme_politique_2014, p. 439]. Cette hausse ne s'accompagne toutefois pas forcément d'un recul des énergies fossiles. Le pays semble certes avoir amorcé une transition énergétique à partir de 2011, grâce à des gains d'efficacité énergétique et à une place plus grande accordée aux renouvelables dans son mix [@guilhot_chine_2020, p. 15].
+
+Dans le secteur électrique, la part du charbon est passée de 76 % en 2010 à 62 % en 2019, alors que la production d'électricité au charbon a augmenté de 41 % sur la même période [@kahrl_sunsetting_2021, p. 1]. Il faut donc distinguer l'addition énergétique, où les nouvelles sources s'ajoutent aux anciennes, de la substitution énergétique, où elles les remplacent progressivement.
+
+Ma question de recherche est donc la suivante : dans quelle mesure le développement des énergies renouvelables en Chine s'accompagne-t-il d'une baisse de la production d'électricité au charbon entre 2010 et 2025 ?
+
+D'après la littérature consultée, je fais l'hypothèse que, sur l'ensemble de la période, le développement des renouvelables en Chine relève davantage d'une logique d'addition que de substitution.
+
+Pour ma recherche documentaire, j'ai cherché par mots-clés sur Cairn.info la littérature scientifique sur la politique et la transition énergétiques chinoises. L'outil Sofia de la Bibliothèque de l'Université Laval m'a permis de trouver un article portant plus précisément sur la production d'électricité au charbon en Chine. J'ai regroupé mes références dans une collection Zotero consacrée au projet, puis je l'ai exportée en BibTeX pour l'intégrer à mon document Quarto.
+
+# 2. Collecte de données
+
+J'ai pris mes données sur Ember, une plateforme qui publie des données sur la production et la consommation d'électricité, les capacités installées et les émissions du secteur électrique. Je connaissais déjà son interface, puisque je l'avais utilisée pour ma capsule sur RAWGraphs.
+
+Dans l'outil [Electricity Data Explorer](https://ember-energy.org/data/electricity-data-explorer/), j'ai sélectionné la Chine, une fréquence annuelle et toutes les sources de production que j'ai ensuite téléchargé en CSV. Le fichier contient 234 observations et 13 variables pour la période 2000-2025.
+
+Pour répondre à ma question de recherche j'ai surtout utilisé le volume de production électrique en térawattheures (TWh), qui montre si la production au charbon recule ou non. La part de chaque source dans la production totale en pourcentage sert d'indicateur complémentaire. Elle situe le charbon et les renouvelables dans le mix électrique chinois.
+
+Je n'ai pas modifié le fichier téléchargé car tout le filtrage et les transformations se font dans R. Les données d'origine restent ainsi intactes et n'importe qui peut refaire l'analyse à partir du même fichier.
+
+# 3. Analyse et visualisation des données
+
+J'ai analysé les données avec R, dans l'environnement de développement Positron. J'ai utilisé les bibliothèques du tidyverse pour importer, traiter et visualiser les données.
+
+Après avoir importé le fichier CSV avec `read_csv()`, j'ai utilisé `filter()` pour ne garder que la période 2010-2025 et les sources de production utiles à ma recherche. J'ai ensuite créé une colonne `source` avec `ifelse()` pour séparer le charbon des renouvelables, en regroupant l'hydroélectricité, le solaire, l'éolien et la bioénergie dans cette seconde catégorie. Avec `group_by()`, `summarise()` et `sum()`, j'ai calculé la production annuelle du charbon et des renouvelables.
+
+J'ai tracé le graphique linéaire avec ggplot2, en noir pour le charbon et en vert foncé pour les renouvelables. Plotly le rend interactif : on peut lire les valeurs en survolant les courbes et zoomer sur une période. J'ai aussi personnalisé les infobulles pour les rendre plus lisibles et y afficher l'unité (TWh).
+
+```{r}
+#| message: false
+
+source("code/analyse.R")
+ggplotly(graphique, tooltip = "text")
+```
+
+*Source : Ember [@ember_electricity_2026].*
+
+Entre 2010 et 2025, la production d'électricité au charbon et celle des renouvelables ont toutes deux augmenté. Le charbon est passé de 3 243,71 TWh à 5 755,92 TWh et les renouvelables de 779,34 TWh à 3 829,96 TWh. Pourtant la part du charbon dans le mix électrique chinois a baissé, de 77,30 % à 54,79 %. Ce décalage avait déjà été observé entre 2010 et 2019 car la part du charbon diminuait alors que sa production augmentait en valeur absolue [@kahrl_sunsetting_2021, p. 1]. Les données montrent qu'il se poursuit jusqu'en 2025.
+
+La production renouvelable accélère toutefois à partir de 2023, et la production au charbon baisse légèrement en 2025. C'est peut-être le début d'une substitution, mais une seule année ne suffit pas pour savoir si ce changement va durer.
+
+Sur l'ensemble de la période, les résultats appuient donc l'hypothèse d'une logique d'addition avec un possible début de substitution à la fin. Comme cette analyse est descriptive, elle ne permet pas d'établir de lien de cause à effet entre l'essor des renouvelables et la baisse de la production au charbon.
+
+# 4. Discussion
+
+J'ai choisi mes outils numériques surtout pour leur facilité d'utilisation, pour la façon dont ils s'enchaînent et parce qu'ils permettent de reproduire ma démarche.
+
+Pour la recherche documentaire, j'ai utilisé Cairn.info pour son large choix de publications scientifiques en français, et Sofia pour la qualité et l'accessibilité de ses sources. J'utilise Sofia régulièrement pour mes travaux universitaires. Je connaissais déjà Cairn.info, mais ce projet m'a fait voir à quel point la recherche par mots-clés y est efficace. Quant à Zotero, l'outil s'est beaucoup amélioré depuis que j'ai commencé à l'utiliser. On ajoute une référence très facilement, et l'export dans différents formats fait gagner du temps et simplifie le lien avec d'autres outils.
+
+Pour la collecte des données, j'ai apprécié la simplicité d'Ember. Quelques filtres suffisent pour sélectionner les données voulues et les télécharger en CSV. J'ai aussi choisi Ember parce que ses données sont en libre accès et s'importent sans difficulté dans R.
+
+Pour l'analyse et la visualisation, j'ai choisi R parce que ses bibliothèques se complètent bien. Je trouve cet environnement intuitif et souple car il me permet d'importer, de transformer, d'analyser et de visualiser les données sans changer de logiciel. Par exemple, ggplot2 produit le graphique et Plotly le rend interactif. R est aussi très utilisé dans la recherche universitaire, et sa grande communauté d'utilisateurs produit beaucoup de documentation.
+
+Enfin, j'ai voulu une démarche simple et reproductible. Dans mon code R, j'ai évité les fonctions complexes ou inutiles pour mon analyse. Je voulais comprendre chaque opération, et que d'autres personnes intéressées par ce sujet puissent reprendre ou adapter mon analyse. 
+
+Ce projet m'a fait voir l'intérêt concret de critères comme la compatibilité, la flexibilité et la réplicabilité. Il m'a aussi montré pourquoi il faut choisir ses outils en fonction de sa question de recherche, plutôt que de laisser les contraintes techniques dicter sa méthode [@alexis_bibeau-gagnon_outils_2026, p. 8].
+
+# Références 
